@@ -186,7 +186,7 @@ function stringifyObjectEntries(object, pos, options, path, depth) {
       if (pos.path === entryDelimiterPath) {
         entryDelimiter =
           entryDelimiter.slice(0, pos.index) +
-          MARKER +
+          options.marker +
           entryDelimiter.slice(pos.index);
       }
 

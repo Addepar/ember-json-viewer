@@ -761,6 +761,15 @@ module('Unit | Utility | json-stringify', function () {
     );
   });
 
+  test('copy through an object comma when the data contains MARKER', function (assert) {
+    let json = { foo: MARKER, bar: 2 };
+    let range = {
+      start: { path: '$.foo', index: 0 },
+      end: { path: '$.foo@,', index: 1 },
+    };
+    assert.strictEqual(jsonStringify(json, range), `"foo": "${MARKER}",`);
+  });
+
   test('serializes `null` correctly', function (assert) {
     let expected = `{
     ->«"x": n»ull,
